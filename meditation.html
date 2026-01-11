@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meditation - UPLIFT</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/meditation.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon"></div>
+                <div class="logo-text">
+                    <span class="logo-name">UPLIFT</span>
+                    <span class="logo-subtitle">CAMPUS INSTITUTE OF UTU</span>
+                </div>
+            </div>
+            <div class="menu-toggle" id="menuToggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                <li><a href="chatbot.html" data-i18n="nav.chatbot">Chatbot</a></li>
+                <li><a href="mood-tracker.html" data-i18n="nav.mood">Mood Tracker</a></li>
+                <li><a href="community.html" data-i18n="nav.community">Community</a></li>
+                <li><a href="counselling.html" data-i18n="nav.counselling">Counselling</a></li>
+                <li><a href="resources.html" data-i18n="nav.resources">Resources</a></li>
+                <li><a href="achievements.html" data-i18n="nav.achievements">Achievements</a></li>
+                <li><a href="profile.html" data-i18n="nav.profile">Profile</a></li>
+            </ul>
+            <div class="nav-right">
+                <select id="languageSelect" class="language-select">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="te">తెలుగు</option>
+                </select>
+                <button class="btn-login" id="loginBtn" onclick="window.location.href='login.html'">Login</button>
+                <button class="btn-logout" id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="meditation-container">
+        <div class="meditation-header">
+            <h1 id="meditationTitle" data-i18n="meditation.title">Meditation Session</h1>
+            <p id="meditationDesc" data-i18n="meditation.desc">Take a moment to breathe and find your inner peace</p>
+        </div>
+
+        <div class="meditation-controls">
+            <div class="timer-setup">
+                <label data-i18n="meditation.timer">Set Timer (minutes):</label>
+                <select id="timerSelect">
+                    <option value="5">5 minutes</option>
+                    <option value="10" selected>10 minutes</option>
+                    <option value="15">15 minutes</option>
+                    <option value="20">20 minutes</option>
+                    <option value="30">30 minutes</option>
+                </select>
+            </div>
+            <button class="btn-start" id="startBtn" onclick="startMeditation()" data-i18n="meditation.start">Start Session</button>
+            <button class="btn-stop" id="stopBtn" onclick="stopMeditation()" style="display:none;" data-i18n="meditation.stop">Stop Session</button>
+        </div>
+
+        <div class="meditation-display" id="meditationDisplay">
+            <div class="meditation-animation" id="meditationAnimation">
+                <div class="breathing-circle" id="breathingCircle"></div>
+            </div>
+            <div class="timer-display" id="timerDisplay">00:00</div>
+            <div class="meditation-instruction" id="instruction" data-i18n="meditation.ready">Click Start to begin your meditation session</div>
+        </div>
+
+        <div class="meditation-types">
+            <h3 data-i18n="meditation.other">Other Meditation Sessions:</h3>
+            <div class="type-cards">
+                <div class="type-card" onclick="window.location.href='meditation.html?type=breathing'">
+                    <h4 data-i18n="meditation.type.breathing">Guided Breathing</h4>
+                </div>
+                <div class="type-card" onclick="window.location.href='meditation.html?type=focus'">
+                    <h4 data-i18n="meditation.type.focus">Focus Meditation</h4>
+                </div>
+                <div class="type-card" onclick="window.location.href='meditation.html?type=stress'">
+                    <h4 data-i18n="meditation.type.stress">Stress Relief</h4>
+                </div>
+                <div class="type-card" onclick="window.location.href='meditation.html?type=sleep'">
+                    <h4 data-i18n="meditation.type.sleep">Sleep Calm</h4>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4 data-i18n="footer.about">About</h4>
+                <p data-i18n="footer.about.desc">UPLIFT is dedicated to supporting student mental health and wellness through accessible counselling and support services.</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.contact">Contact</h4>
+                <p>Email: support@uplift.edu</p>
+                <p>Phone: +91-XXX-XXX-XXXX</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.helpline">National Helpline Numbers</h4>
+                <p>Mental Health Helpline: 1800-599-0019</p>
+                <p>Suicide Prevention: 9152987821</p>
+                <p>iCall: 022-25521111</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.privacy">Privacy Policy</h4>
+                <p data-i18n="footer.privacy.desc">Your privacy and data security are our top priorities.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 UPLIFT. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/meditation.js"></script>
+</body>
+</html>
+

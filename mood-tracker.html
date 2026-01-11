@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Tracker - UPLIFT</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/mood-tracker.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon"></div>
+                <div class="logo-text">
+                    <span class="logo-name">UPLIFT</span>
+                    <span class="logo-subtitle">CAMPUS INSTITUTE OF UTU</span>
+                </div>
+            </div>
+            <div class="menu-toggle" id="menuToggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                <li><a href="chatbot.html" data-i18n="nav.chatbot">Chatbot</a></li>
+                <li><a href="mood-tracker.html" data-i18n="nav.mood">Mood Tracker</a></li>
+                <li><a href="community.html" data-i18n="nav.community">Community</a></li>
+                <li><a href="counselling.html" data-i18n="nav.counselling">Counselling</a></li>
+                <li><a href="resources.html" data-i18n="nav.resources">Resources</a></li>
+                <li><a href="achievements.html" data-i18n="nav.achievements">Achievements</a></li>
+                <li><a href="profile.html" data-i18n="nav.profile">Profile</a></li>
+            </ul>
+            <div class="nav-right">
+                <select id="languageSelect" class="language-select">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="te">తెలుగు</option>
+                </select>
+                <button class="btn-login" id="loginBtn" onclick="window.location.href='login.html'">Login</button>
+                <button class="btn-logout" id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="mood-tracker-container">
+        <div class="page-header">
+            <h1 data-i18n="mood.title">Mood Tracker</h1>
+            <p data-i18n="mood.subtitle">Track your emotional well-being and identify patterns over time</p>
+        </div>
+
+        <div class="mood-sections">
+            <!-- Daily Mood Entry -->
+            <section class="mood-section">
+                <h2 data-i18n="mood.daily.title">How are you feeling today?</h2>
+                <div class="mood-selector">
+                    <button class="mood-btn" data-mood="happy" onclick="selectMood('happy')">
+                        <div class="mood-icon happy"></div>
+                        <span data-i18n="mood.happy">Happy</span>
+                    </button>
+                    <button class="mood-btn" data-mood="calm" onclick="selectMood('calm')">
+                        <div class="mood-icon calm"></div>
+                        <span data-i18n="mood.calm">Calm</span>
+                    </button>
+                    <button class="mood-btn" data-mood="anxious" onclick="selectMood('anxious')">
+                        <div class="mood-icon anxious"></div>
+                        <span data-i18n="mood.anxious">Anxious</span>
+                    </button>
+                    <button class="mood-btn" data-mood="sad" onclick="selectMood('sad')">
+                        <div class="mood-icon sad"></div>
+                        <span data-i18n="mood.sad">Sad</span>
+                    </button>
+                    <button class="mood-btn" data-mood="stressed" onclick="selectMood('stressed')">
+                        <div class="mood-icon stressed"></div>
+                        <span data-i18n="mood.stressed">Stressed</span>
+                    </button>
+                </div>
+                <div class="mood-notes">
+                    <textarea id="moodNotes" placeholder="Add notes about your day (optional)..." rows="3"></textarea>
+                    <button class="btn btn-submit" onclick="saveMoodEntry()" data-i18n="mood.save">Save Entry</button>
+                </div>
+            </section>
+
+            <!-- Weekly Check-In -->
+            <section class="mood-section">
+                <h2 data-i18n="mood.weekly.title">Weekly Mental Health Check-In</h2>
+                <div class="checkin-form" id="checkinForm">
+                    <div class="checkin-question">
+                        <label data-i18n="mood.checkin.q1">How would you rate your overall stress level this week?</label>
+                        <select id="q1" class="checkin-select">
+                            <option value="1">Very Low</option>
+                            <option value="2">Low</option>
+                            <option value="3">Moderate</option>
+                            <option value="4">High</option>
+                            <option value="5">Very High</option>
+                        </select>
+                    </div>
+                    <div class="checkin-question">
+                        <label data-i18n="mood.checkin.q2">How well did you sleep this week?</label>
+                        <select id="q2" class="checkin-select">
+                            <option value="1">Very Poor</option>
+                            <option value="2">Poor</option>
+                            <option value="3">Fair</option>
+                            <option value="4">Good</option>
+                            <option value="5">Excellent</option>
+                        </select>
+                    </div>
+                    <div class="checkin-question">
+                        <label data-i18n="mood.checkin.q3">How connected do you feel to your peers?</label>
+                        <select id="q3" class="checkin-select">
+                            <option value="1">Not Connected</option>
+                            <option value="2">Slightly Connected</option>
+                            <option value="3">Moderately Connected</option>
+                            <option value="4">Well Connected</option>
+                            <option value="5">Very Connected</option>
+                        </select>
+                    </div>
+                    <div class="checkin-question">
+                        <label data-i18n="mood.checkin.q4">How manageable is your academic workload?</label>
+                        <select id="q4" class="checkin-select">
+                            <option value="1">Unmanageable</option>
+                            <option value="2">Difficult</option>
+                            <option value="3">Manageable</option>
+                            <option value="4">Easy</option>
+                            <option value="5">Very Easy</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-submit" onclick="submitCheckIn()" data-i18n="mood.checkin.submit">Submit Check-In</button>
+                </div>
+            </section>
+
+            <!-- Weekly Voice Notes -->
+            <section class="mood-section">
+                <h2 data-i18n="mood.voice.title">Weekly Voice Notes</h2>
+                <p class="section-description" data-i18n="mood.voice.desc">Record your weekly experiences and thoughts about college life</p>
+                <div class="voice-recorder">
+                    <button class="btn-record" id="recordBtn" onclick="toggleRecording()" data-i18n="mood.voice.record">Start Recording</button>
+                    <div id="recordingStatus" class="recording-status"></div>
+                    <div id="voiceNotesList" class="voice-notes-list"></div>
+                </div>
+            </section>
+
+            <!-- Mood Charts -->
+            <section class="mood-section">
+                <h2 data-i18n="mood.charts.title">Mood Trends</h2>
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3 data-i18n="mood.charts.weekly">Weekly Mood Trend</h3>
+                        <canvas id="moodTrendChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3 data-i18n="mood.charts.stress">Stress Patterns</h3>
+                        <canvas id="stressChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4 data-i18n="footer.about">About</h4>
+                <p data-i18n="footer.about.desc">UPLIFT is dedicated to supporting student mental health and wellness through accessible counselling and support services.</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.contact">Contact</h4>
+                <p>Email: support@uplift.edu</p>
+                <p>Phone: +91-XXX-XXX-XXXX</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.helpline">National Helpline Numbers</h4>
+                <p>Mental Health Helpline: 1800-599-0019</p>
+                <p>Suicide Prevention: 9152987821</p>
+                <p>iCall: 022-25521111</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.privacy">Privacy Policy</h4>
+                <p data-i18n="footer.privacy.desc">Your privacy and data security are our top priorities.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 UPLIFT. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/mood-tracker.js"></script>
+</body>
+</html>
+

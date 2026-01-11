@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources - UPLIFT</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/resources.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon"></div>
+                <div class="logo-text">
+                    <span class="logo-name">UPLIFT</span>
+                    <span class="logo-subtitle">CAMPUS INSTITUTE OF UTU</span>
+                </div>
+            </div>
+            <div class="menu-toggle" id="menuToggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                <li><a href="chatbot.html" data-i18n="nav.chatbot">Chatbot</a></li>
+                <li><a href="mood-tracker.html" data-i18n="nav.mood">Mood Tracker</a></li>
+                <li><a href="community.html" data-i18n="nav.community">Community</a></li>
+                <li><a href="counselling.html" data-i18n="nav.counselling">Counselling</a></li>
+                <li><a href="resources.html" data-i18n="nav.resources">Resources</a></li>
+                <li><a href="achievements.html" data-i18n="nav.achievements">Achievements</a></li>
+                <li><a href="profile.html" data-i18n="nav.profile">Profile</a></li>
+            </ul>
+            <div class="nav-right">
+                <select id="languageSelect" class="language-select">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="te">తెలుగు</option>
+                </select>
+                <button class="btn-login" id="loginBtn" onclick="window.location.href='login.html'">Login</button>
+                <button class="btn-logout" id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="resources-container">
+        <div class="page-header">
+            <h1 data-i18n="resources.title">Resources</h1>
+            <p data-i18n="resources.subtitle">Curated collection of books, podcasts, videos, and motivational content</p>
+        </div>
+
+        <div class="resources-sections">
+            <!-- Free Books -->
+            <section class="resources-section">
+                <h2 data-i18n="resources.books.title">Free Books</h2>
+                <div class="resources-grid">
+                    <div class="resource-card" onclick="openResource('book1')">
+                        <div class="resource-icon book-icon"></div>
+                        <h3 data-i18n="resources.books.book1">The Mindful Student</h3>
+                        <p data-i18n="resources.books.book1.desc">A guide to managing stress and anxiety in college</p>
+                    </div>
+                    <div class="resource-card" onclick="openResource('book2')">
+                        <div class="resource-icon book-icon"></div>
+                        <h3 data-i18n="resources.books.book2">Mental Health Handbook</h3>
+                        <p data-i18n="resources.books.book2.desc">Comprehensive guide to student mental wellness</p>
+                    </div>
+                    <div class="resource-card" onclick="openResource('book3')">
+                        <div class="resource-icon book-icon"></div>
+                        <h3 data-i18n="resources.books.book3">Overcoming Academic Pressure</h3>
+                        <p data-i18n="resources.books.book3.desc">Strategies for managing academic stress</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Podcasts -->
+            <section class="resources-section">
+                <h2 data-i18n="resources.podcasts.title">Podcasts</h2>
+                <div class="resources-grid">
+                    <div class="resource-card" onclick="openResource('podcast1')">
+                        <div class="resource-icon podcast-icon"></div>
+                        <h3 data-i18n="resources.podcasts.podcast1">Student Mental Health Podcast</h3>
+                        <p data-i18n="resources.podcasts.podcast1.desc">Weekly discussions on student wellness</p>
+                    </div>
+                    <div class="resource-card" onclick="openResource('podcast2')">
+                        <div class="resource-icon podcast-icon"></div>
+                        <h3 data-i18n="resources.podcasts.podcast2">Mindful Moments</h3>
+                        <p data-i18n="resources.podcasts.podcast2.desc">Daily meditation and mindfulness practices</p>
+                    </div>
+                    <div class="resource-card" onclick="openResource('podcast3')">
+                        <div class="resource-icon podcast-icon"></div>
+                        <h3 data-i18n="resources.podcasts.podcast3">Coping Strategies</h3>
+                        <p data-i18n="resources.podcasts.podcast3.desc">Practical tips for managing stress</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comedy Videos -->
+            <section class="resources-section">
+                <h2 data-i18n="resources.comedy.title">Comedy Videos</h2>
+                <div class="resources-grid">
+                    <div class="resource-card" onclick="openResource('comedy1')">
+                        <div class="resource-icon video-icon"></div>
+                        <h3 data-i18n="resources.comedy.comedy1">College Life Comedy</h3>
+                        <p data-i18n="resources.comedy.comedy1.desc">Light-hearted videos to lift your mood</p>
+                    </div>
+                    <div class="resource-card" onclick="openResource('comedy2')">
+                        <div class="resource-icon video-icon"></div>
+                        <h3 data-i18n="resources.comedy.comedy2">Student Humor Collection</h3>
+                        <p data-i18n="resources.comedy.comedy2.desc">Funny moments from student life</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Motivational Speeches -->
+            <section class="resources-section">
+                <h2 data-i18n="resources.motivation.title">Motivational Speeches</h2>
+                <div class="resources-grid">
+                    <div class="resource-card" onclick="openResource('motivation1')">
+                        <div class="resource-icon video-icon"></div>
+                        <h3 data-i18n="resources.motivation.motivation1">Overcoming Challenges</h3>
+                        <p data-i18n="resources.motivation.motivation1.desc">Inspirational talks on resilience</p>
+                    </div>
+                    <div class="resource-card" onclick="openResource('motivation2')">
+                        <div class="resource-icon video-icon"></div>
+                        <h3 data-i18n="resources.motivation.motivation2">Success Mindset</h3>
+                        <p data-i18n="resources.motivation.motivation2.desc">Building confidence and self-belief</p>
+                    </div>
+                    <div class="resource-card" onclick="openResource('motivation3')">
+                        <div class="resource-icon video-icon"></div>
+                        <h3 data-i18n="resources.motivation.motivation3">Mental Strength</h3>
+                        <p data-i18n="resources.motivation.motivation3.desc">Developing emotional resilience</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Resource Modal -->
+    <div id="resourceModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeResourceModal()">&times;</span>
+            <div id="resourceModalContent"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4 data-i18n="footer.about">About</h4>
+                <p data-i18n="footer.about.desc">UPLIFT is dedicated to supporting student mental health and wellness through accessible counselling and support services.</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.contact">Contact</h4>
+                <p>Email: support@uplift.edu</p>
+                <p>Phone: +91-XXX-XXX-XXXX</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.helpline">National Helpline Numbers</h4>
+                <p>Mental Health Helpline: 1800-599-0019</p>
+                <p>Suicide Prevention: 9152987821</p>
+                <p>iCall: 022-25521111</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.privacy">Privacy Policy</h4>
+                <p data-i18n="footer.privacy.desc">Your privacy and data security are our top priorities.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 UPLIFT. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/resources.js"></script>
+</body>
+</html>
+

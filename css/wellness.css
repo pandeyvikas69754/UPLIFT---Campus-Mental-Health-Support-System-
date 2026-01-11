@@ -1,0 +1,192 @@
+.wellness-container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 2rem 4rem;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.page-header h1 {
+    color: var(--navy-blue);
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.page-header p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+}
+
+.wellness-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.wellness-section {
+    background-color: var(--white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+}
+
+.wellness-section h2 {
+    color: var(--navy-blue);
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.goal-form {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.goal-form input {
+    flex: 1;
+    padding: 0.75rem;
+    border: 1px solid var(--medium-gray);
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.goal-form input:focus {
+    outline: none;
+    border-color: var(--soft-blue);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+.goals-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.goal-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: var(--light-gray);
+    border-radius: 8px;
+    border: 1px solid var(--medium-gray);
+    transition: var(--transition);
+}
+
+.goal-item.completed {
+    opacity: 0.6;
+    background-color: #e8f5e9;
+    border-color: var(--soft-green);
+    order: 999;
+}
+
+.goal-item span {
+    color: var(--text-dark);
+    font-size: 1rem;
+}
+
+.btn-complete {
+    padding: 0.5rem 1rem;
+    background-color: var(--soft-green);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.btn-complete:hover {
+    background-color: #689f38;
+}
+
+.goal-item.completed .btn-complete {
+    display: none;
+}
+
+.activity-form {
+    max-width: 500px;
+}
+
+.chart-container {
+    background-color: var(--light-gray);
+    padding: 2rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+}
+
+.chart-container canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+.exercise-suggestions {
+    margin-top: 2rem;
+}
+
+.exercise-suggestions h3 {
+    color: var(--navy-blue);
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+}
+
+.suggestions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.suggestion-card {
+    background-color: var(--light-gray);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--medium-gray);
+}
+
+.suggestion-card h4 {
+    color: var(--navy-blue);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.suggestion-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.suggestion-card li {
+    padding: 0.5rem 0;
+    color: var(--text-dark);
+    border-bottom: 1px solid var(--medium-gray);
+}
+
+.suggestion-card li:last-child {
+    border-bottom: none;
+}
+
+.suggestion-card li::before {
+    content: '✓ ';
+    color: var(--soft-green);
+    font-weight: bold;
+    margin-right: 0.5rem;
+}
+
+@media (max-width: 768px) {
+    .goal-form {
+        flex-direction: column;
+    }
+
+    .goal-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .suggestions-grid {
+        grid-template-columns: 1fr;
+    }
+}
+

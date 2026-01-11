@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - UPLIFT</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon"></div>
+                <div class="logo-text">
+                    <span class="logo-name">UPLIFT</span>
+                    <span class="logo-subtitle">CAMPUS INSTITUTE OF UTU</span>
+                </div>
+            </div>
+            <div class="menu-toggle" id="menuToggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                <li><a href="chatbot.html" data-i18n="nav.chatbot">Chatbot</a></li>
+                <li><a href="mood-tracker.html" data-i18n="nav.mood">Mood Tracker</a></li>
+                <li><a href="community.html" data-i18n="nav.community">Community</a></li>
+                <li><a href="counselling.html" data-i18n="nav.counselling">Counselling</a></li>
+                <li><a href="resources.html" data-i18n="nav.resources">Resources</a></li>
+                <li><a href="achievements.html" data-i18n="nav.achievements">Achievements</a></li>
+                <li><a href="profile.html" data-i18n="nav.profile">Profile</a></li>
+            </ul>
+            <div class="nav-right">
+                <select id="languageSelect" class="language-select">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="te">తెలుగు</option>
+                </select>
+                <button class="btn-login" id="loginBtn" onclick="window.location.href='login.html'">Login</button>
+                <button class="btn-logout" id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="profile-container">
+        <div class="profile-header">
+            <div class="profile-avatar" id="profileAvatar">
+                <input type="file" id="avatarInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)">
+            </div>
+            <h1 id="profileName" data-i18n="profile.name">Student Name</h1>
+            <button class="btn-edit" onclick="toggleEditMode()" data-i18n="profile.edit">Edit Profile</button>
+        </div>
+
+        <div class="profile-content">
+            <form id="profileForm" class="profile-form" onsubmit="saveProfile(event)">
+                <div class="form-section">
+                    <h2 data-i18n="profile.personal.title">Personal Information</h2>
+                    <div class="form-group">
+                        <label for="name" data-i18n="profile.name.label">Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" data-i18n="profile.email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="college" data-i18n="profile.college">College</label>
+                        <input type="text" id="college" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="course" data-i18n="profile.course">Course</label>
+                        <input type="text" id="course">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2 data-i18n="profile.interests.title">Interests & Hobbies</h2>
+                    <div class="form-group">
+                        <label for="interests" data-i18n="profile.interests">Interests</label>
+                        <textarea id="interests" rows="3" placeholder="e.g., Reading, Music, Sports..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="hobbies" data-i18n="profile.hobbies">Hobbies</label>
+                        <textarea id="hobbies" rows="3" placeholder="e.g., Photography, Cooking, Travel..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2 data-i18n="profile.future.title">Future Plans</h2>
+                    <div class="form-group">
+                        <label for="futurePlans" data-i18n="profile.future.plans">Future Plans</label>
+                        <textarea id="futurePlans" rows="4" placeholder="Share your career goals and aspirations..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-submit" data-i18n="profile.save">Save Changes</button>
+                    <button type="button" class="btn btn-cancel" onclick="cancelEdit()" data-i18n="profile.cancel">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4 data-i18n="footer.about">About</h4>
+                <p data-i18n="footer.about.desc">UPLIFT is dedicated to supporting student mental health and wellness through accessible counselling and support services.</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.contact">Contact</h4>
+                <p>Email: support@campuscap.edu</p>
+                <p>Phone: +91-XXX-XXX-XXXX</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.helpline">National Helpline Numbers</h4>
+                <p>Mental Health Helpline: 1800-599-0019</p>
+                <p>Suicide Prevention: 9152987821</p>
+                <p>iCall: 022-25521111</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.privacy">Privacy Policy</h4>
+                <p data-i18n="footer.privacy.desc">Your privacy and data security are our top priorities.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 UPLIFT. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>
+

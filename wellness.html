@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellness & Activity - UPLIFT</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/wellness.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon"></div>
+                <div class="logo-text">
+                    <span class="logo-name">UPLIFT</span>
+                    <span class="logo-subtitle">CAMPUS INSTITUTE OF UTU</span>
+                </div>
+            </div>
+            <div class="menu-toggle" id="menuToggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                <li><a href="chatbot.html" data-i18n="nav.chatbot">Chatbot</a></li>
+                <li><a href="mood-tracker.html" data-i18n="nav.mood">Mood Tracker</a></li>
+                <li><a href="community.html" data-i18n="nav.community">Community</a></li>
+                <li><a href="counselling.html" data-i18n="nav.counselling">Counselling</a></li>
+                <li><a href="resources.html" data-i18n="nav.resources">Resources</a></li>
+                <li><a href="achievements.html" data-i18n="nav.achievements">Achievements</a></li>
+                <li><a href="profile.html" data-i18n="nav.profile">Profile</a></li>
+            </ul>
+            <div class="nav-right">
+                <select id="languageSelect" class="language-select">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="te">తెలుగు</option>
+                </select>
+                <button class="btn-login" id="loginBtn" onclick="window.location.href='login.html'">Login</button>
+                <button class="btn-logout" id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="wellness-container">
+        <div class="page-header">
+            <h1 data-i18n="wellness.title">Wellness & Activity Tracking</h1>
+            <p data-i18n="wellness.subtitle">Track your daily goals and physical activities</p>
+        </div>
+
+        <div class="wellness-sections">
+            <!-- Daily Goals -->
+            <section class="wellness-section">
+                <h2 data-i18n="wellness.goals.title">Daily Goals</h2>
+                <div class="goals-container">
+                    <form id="goalForm" class="goal-form" onsubmit="addGoal(event)">
+                        <input type="text" id="goalInput" placeholder="Add a new goal..." required>
+                        <button type="submit" class="btn btn-submit" data-i18n="wellness.goals.add">Add Goal</button>
+                    </form>
+                    <div id="goalsList" class="goals-list">
+                        <div class="goal-item">
+                            <span>Complete morning meditation</span>
+                            <button class="btn-complete" onclick="completeGoal(this)" data-i18n="wellness.goals.complete">Complete</button>
+                        </div>
+                        <div class="goal-item">
+                            <span>30 minutes of exercise</span>
+                            <button class="btn-complete" onclick="completeGoal(this)" data-i18n="wellness.goals.complete">Complete</button>
+                        </div>
+                        <div class="goal-item">
+                            <span>Drink 8 glasses of water</span>
+                            <button class="btn-complete" onclick="completeGoal(this)" data-i18n="wellness.goals.complete">Complete</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Physical Activity -->
+            <section class="wellness-section">
+                <h2 data-i18n="wellness.activity.title">Physical Activity</h2>
+                <div class="activity-form">
+                    <form id="activityForm" onsubmit="logActivity(event)">
+                        <div class="form-group">
+                            <label for="activityType" data-i18n="wellness.activity.type">Activity Type</label>
+                            <select id="activityType" required>
+                                <option value="">Select activity</option>
+                                <option value="walking" data-i18n="wellness.activity.walking">Walking</option>
+                                <option value="running" data-i18n="wellness.activity.running">Running</option>
+                                <option value="cycling" data-i18n="wellness.activity.cycling">Cycling</option>
+                                <option value="yoga" data-i18n="wellness.activity.yoga">Yoga</option>
+                                <option value="gym" data-i18n="wellness.activity.gym">Gym Workout</option>
+                                <option value="sports" data-i18n="wellness.activity.sports">Sports</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="activityDuration" data-i18n="wellness.activity.duration">Duration (minutes)</label>
+                            <input type="number" id="activityDuration" min="1" required>
+                        </div>
+                        <button type="submit" class="btn btn-submit" data-i18n="wellness.activity.log">Log Activity</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Exercise Charts -->
+            <section class="wellness-section">
+                <h2 data-i18n="wellness.charts.title">Exercise Charts</h2>
+                <div class="chart-container">
+                    <canvas id="activityChart"></canvas>
+                </div>
+                <div class="exercise-suggestions">
+                    <h3 data-i18n="wellness.suggestions.title">Exercise Suggestions</h3>
+                    <div class="suggestions-grid">
+                        <div class="suggestion-card">
+                            <h4 data-i18n="wellness.suggestions.cardio">Cardio Exercises</h4>
+                            <ul>
+                                <li data-i18n="wellness.suggestions.cardio1">30-minute brisk walk</li>
+                                <li data-i18n="wellness.suggestions.cardio2">15-minute jogging</li>
+                                <li data-i18n="wellness.suggestions.cardio3">20-minute cycling</li>
+                            </ul>
+                        </div>
+                        <div class="suggestion-card">
+                            <h4 data-i18n="wellness.suggestions.strength">Strength Training</h4>
+                            <ul>
+                                <li data-i18n="wellness.suggestions.strength1">Push-ups (3 sets of 10)</li>
+                                <li data-i18n="wellness.suggestions.strength2">Squats (3 sets of 15)</li>
+                                <li data-i18n="wellness.suggestions.strength3">Plank (3 sets of 30 seconds)</li>
+                            </ul>
+                        </div>
+                        <div class="suggestion-card">
+                            <h4 data-i18n="wellness.suggestions.flexibility">Flexibility</h4>
+                            <ul>
+                                <li data-i18n="wellness.suggestions.flexibility1">Morning stretching routine</li>
+                                <li data-i18n="wellness.suggestions.flexibility2">Yoga session (20 minutes)</li>
+                                <li data-i18n="wellness.suggestions.flexibility3">Evening relaxation stretches</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4 data-i18n="footer.about">About</h4>
+                <p data-i18n="footer.about.desc">UPLIFT is dedicated to supporting student mental health and wellness through accessible counselling and support services.</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.contact">Contact</h4>
+                <p>Email: support@campuscap.edu</p>
+                <p>Phone: +91-XXX-XXX-XXXX</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.helpline">National Helpline Numbers</h4>
+                <p>Mental Health Helpline: 1800-599-0019</p>
+                <p>Suicide Prevention: 9152987821</p>
+                <p>iCall: 022-25521111</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.privacy">Privacy Policy</h4>
+                <p data-i18n="footer.privacy.desc">Your privacy and data security are our top priorities.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 UPLIFT. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/wellness.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,269 @@
+.mood-tracker-container {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 2rem 4rem;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.page-header h1 {
+    color: var(--navy-blue);
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.page-header p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+}
+
+.mood-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.mood-section {
+    background-color: var(--white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+}
+
+.mood-section h2 {
+    color: var(--navy-blue);
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.mood-selector {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.mood-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    background-color: var(--white);
+    border: 2px solid var(--medium-gray);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    min-width: 100px;
+}
+
+.mood-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+}
+
+.mood-btn.selected {
+    border-color: var(--soft-blue);
+    background-color: var(--light-blue);
+}
+
+.mood-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+}
+
+.mood-icon.happy {
+    background-color: #fff9c4;
+    color: #fbc02d;
+}
+
+.mood-icon.calm {
+    background-color: #e1f5fe;
+    color: #0288d1;
+}
+
+.mood-icon.anxious {
+    background-color: #fff3e0;
+    color: #ff9800;
+}
+
+.mood-icon.sad {
+    background-color: #f3e5f5;
+    color: #9c27b0;
+}
+
+.mood-icon.stressed {
+    background-color: #ffebee;
+    color: #e53935;
+}
+
+.mood-notes {
+    margin-top: 1.5rem;
+}
+
+.mood-notes textarea {
+    width: 100%;
+    padding: 1rem;
+    border: 1px solid var(--medium-gray);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.mood-notes textarea:focus {
+    outline: none;
+    border-color: var(--soft-blue);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+.checkin-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.checkin-question {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.checkin-question label {
+    color: var(--navy-blue);
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+.checkin-select {
+    padding: 0.75rem;
+    border: 1px solid var(--medium-gray);
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: var(--white);
+    cursor: pointer;
+}
+
+.checkin-select:focus {
+    outline: none;
+    border-color: var(--soft-blue);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+.section-description {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+}
+
+.voice-recorder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.btn-record {
+    padding: 1rem 2rem;
+    background-color: var(--soft-blue);
+    color: var(--white);
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-record:hover {
+    background-color: #357abd;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-record.recording {
+    background-color: #e53935;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.recording-status {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.voice-notes-list {
+    width: 100%;
+    margin-top: 1rem;
+}
+
+.voice-note-item {
+    background-color: var(--light-gray);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.charts-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+}
+
+.chart-card {
+    background-color: var(--light-gray);
+    padding: 1.5rem;
+    border-radius: 8px;
+}
+
+.chart-card h3 {
+    color: var(--navy-blue);
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.chart-card canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 768px) {
+    .mood-selector {
+        gap: 1rem;
+    }
+
+    .mood-btn {
+        min-width: 80px;
+        padding: 0.75rem;
+    }
+
+    .mood-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+
+    .charts-container {
+        grid-template-columns: 1fr;
+    }
+}
+

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Achievements - UPLIFT</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/achievements.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon"></div>
+                <div class="logo-text">
+                    <span class="logo-name">UPLIFT</span>
+                    <span class="logo-subtitle">CAMPUS INSTITUTE OF UTU</span>
+                </div>
+            </div>
+            <div class="menu-toggle" id="menuToggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                <li><a href="chatbot.html" data-i18n="nav.chatbot">Chatbot</a></li>
+                <li><a href="mood-tracker.html" data-i18n="nav.mood">Mood Tracker</a></li>
+                <li><a href="community.html" data-i18n="nav.community">Community</a></li>
+                <li><a href="counselling.html" data-i18n="nav.counselling">Counselling</a></li>
+                <li><a href="resources.html" data-i18n="nav.resources">Resources</a></li>
+                <li><a href="achievements.html" data-i18n="nav.achievements">Achievements</a></li>
+                <li><a href="profile.html" data-i18n="nav.profile">Profile</a></li>
+            </ul>
+            <div class="nav-right">
+                <select id="languageSelect" class="language-select">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="te">తెలుగు</option>
+                </select>
+                <button class="btn-login" id="loginBtn" onclick="window.location.href='login.html'">Login</button>
+                <button class="btn-logout" id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="achievements-container">
+        <div class="page-header">
+            <h1 data-i18n="achievements.title">My Achievements</h1>
+            <p data-i18n="achievements.subtitle">Track your progress and celebrate your wellness journey</p>
+        </div>
+
+        <div class="achievements-stats">
+            <div class="stat-card">
+                <div class="stat-icon meditation-stat"></div>
+                <div class="stat-info">
+                    <h3 id="meditationCount">0</h3>
+                    <p data-i18n="achievements.meditations">Meditations Completed</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon streak-stat"></div>
+                <div class="stat-info">
+                    <h3 id="streakCount">0</h3>
+                    <p data-i18n="achievements.streak">Day Streak</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon activity-stat"></div>
+                <div class="stat-info">
+                    <h3 id="activityCount">0</h3>
+                    <p data-i18n="achievements.activities">Physical Activities</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon session-stat"></div>
+                <div class="stat-info">
+                    <h3 id="sessionCount">0</h3>
+                    <p data-i18n="achievements.sessions">Counselling Sessions</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="achievements-sections">
+            <section class="achievements-section">
+                <h2 data-i18n="achievements.meditation.title">Meditation Achievements</h2>
+                <div class="achievement-grid">
+                    <div class="achievement-card completed">
+                        <div class="achievement-badge"></div>
+                        <h3 data-i18n="achievements.meditation.first">First Meditation</h3>
+                        <p data-i18n="achievements.meditation.first.desc">Complete your first meditation session</p>
+                    </div>
+                    <div class="achievement-card" id="meditation10">
+                        <div class="achievement-badge"></div>
+                        <h3 data-i18n="achievements.meditation.ten">10 Sessions</h3>
+                        <p data-i18n="achievements.meditation.ten.desc">Complete 10 meditation sessions</p>
+                    </div>
+                    <div class="achievement-card" id="meditation30">
+                        <div class="achievement-badge"></div>
+                        <h3 data-i18n="achievements.meditation.thirty">30 Sessions</h3>
+                        <p data-i18n="achievements.meditation.thirty.desc">Complete 30 meditation sessions</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="achievements-section">
+                <h2 data-i18n="achievements.streak.title">Streak Achievements</h2>
+                <div class="achievement-grid">
+                    <div class="achievement-card completed">
+                        <div class="achievement-badge"></div>
+                        <h3 data-i18n="achievements.streak.three">3 Day Streak</h3>
+                        <p data-i18n="achievements.streak.three.desc">Maintain a 3-day activity streak</p>
+                    </div>
+                    <div class="achievement-card" id="streak7">
+                        <div class="achievement-badge"></div>
+                        <h3 data-i18n="achievements.streak.seven">7 Day Streak</h3>
+                        <p data-i18n="achievements.streak.seven.desc">Maintain a 7-day activity streak</p>
+                    </div>
+                    <div class="achievement-card" id="streak30">
+                        <div class="achievement-badge"></div>
+                        <h3 data-i18n="achievements.streak.month">30 Day Streak</h3>
+                        <p data-i18n="achievements.streak.month.desc">Maintain a 30-day activity streak</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="achievements-section">
+                <h2 data-i18n="achievements.activity.title">Activity Achievements</h2>
+                <div class="achievement-grid">
+                    <div class="achievement-card completed">
+                        <div class="achievement-badge"></div>
+                        <h3 data-i18n="achievements.activity.first">First Activity</h3>
+                        <p data-i18n="achievements.activity.first.desc">Log your first physical activity</p>
+                    </div>
+                    <div class="achievement-card" id="activity10">
+                        <div class="achievement-badge"></div>
+                        <h3 data-i18n="achievements.activity.ten">10 Activities</h3>
+                        <p data-i18n="achievements.activity.ten.desc">Complete 10 physical activities</p>
+                    </div>
+                    <div class="achievement-card" id="activity50">
+                        <div class="achievement-badge"></div>
+                        <h3 data-i18n="achievements.activity.fifty">50 Activities</h3>
+                        <p data-i18n="achievements.activity.fifty.desc">Complete 50 physical activities</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="achievements-section">
+                <h2 data-i18n="achievements.counselling.title">Counselling Achievements</h2>
+                <div class="achievement-grid">
+                    <div class="achievement-card" id="session1">
+                        <div class="achievement-badge"></div>
+                        <h3 data-i18n="achievements.counselling.first">First Session</h3>
+                        <p data-i18n="achievements.counselling.first.desc">Attend your first counselling session</p>
+                    </div>
+                    <div class="achievement-card" id="session5">
+                        <div class="achievement-badge"></div>
+                        <h3 data-i18n="achievements.counselling.five">5 Sessions</h3>
+                        <p data-i18n="achievements.counselling.five.desc">Attend 5 counselling sessions</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4 data-i18n="footer.about">About</h4>
+                <p data-i18n="footer.about.desc">UPLIFT is dedicated to supporting student mental health and wellness through accessible counselling and support services.</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.contact">Contact</h4>
+                <p>Email: support@campuscap.edu</p>
+                <p>Phone: +91-XXX-XXX-XXXX</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.helpline">National Helpline Numbers</h4>
+                <p>Mental Health Helpline: 1800-599-0019</p>
+                <p>Suicide Prevention: 9152987821</p>
+                <p>iCall: 022-25521111</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.privacy">Privacy Policy</h4>
+                <p data-i18n="footer.privacy.desc">Your privacy and data security are our top priorities.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 UPLIFT. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/achievements.js"></script>
+</body>
+</html>
+

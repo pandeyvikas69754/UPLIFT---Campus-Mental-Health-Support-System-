@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counselling - UPLIFT</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/counselling.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon"></div>
+                <div class="logo-text">
+                    <span class="logo-name">UPLIFT</span>
+                    <span class="logo-subtitle">CAMPUS INSTITUTE OF UTU</span>
+                </div>
+            </div>
+            <div class="menu-toggle" id="menuToggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                <li><a href="chatbot.html" data-i18n="nav.chatbot">Chatbot</a></li>
+                <li><a href="mood-tracker.html" data-i18n="nav.mood">Mood Tracker</a></li>
+                <li><a href="community.html" data-i18n="nav.community">Community</a></li>
+                <li><a href="counselling.html" data-i18n="nav.counselling">Counselling</a></li>
+                <li><a href="resources.html" data-i18n="nav.resources">Resources</a></li>
+                <li><a href="achievements.html" data-i18n="nav.achievements">Achievements</a></li>
+                <li><a href="profile.html" data-i18n="nav.profile">Profile</a></li>
+            </ul>
+            <div class="nav-right">
+                <select id="languageSelect" class="language-select">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="te">తెలుగు</option>
+                </select>
+                <button class="btn-login" id="loginBtn" onclick="window.location.href='login.html'">Login</button>
+                <button class="btn-logout" id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="counselling-container">
+        <div class="page-header">
+            <h1 data-i18n="counselling.title">Counselling & Mentorship</h1>
+            <p data-i18n="counselling.subtitle">Connect with professional counsellors, mentors, and mental health experts</p>
+        </div>
+
+        <div class="counselling-sections">
+            <!-- Available Professionals -->
+            <section class="counselling-section">
+                <h2 data-i18n="counselling.available.title">Available Professionals</h2>
+                <div class="professionals-grid">
+                    <div class="professional-card">
+                        <div class="professional-avatar"></div>
+                        <h3 data-i18n="counselling.online">Online Counsellor</h3>
+                        <p data-i18n="counselling.online.desc">Licensed mental health counsellors available for online sessions</p>
+                        <button class="btn btn-submit" onclick="bookAppointment('counsellor')" data-i18n="counselling.book">Book Session</button>
+                    </div>
+                    <div class="professional-card">
+                        <div class="professional-avatar"></div>
+                        <h3 data-i18n="counselling.mentor">Mentor</h3>
+                        <p data-i18n="counselling.mentor.desc">Experienced mentors for guidance and career support</p>
+                        <button class="btn btn-submit" onclick="bookAppointment('mentor')" data-i18n="counselling.book">Book Session</button>
+                    </div>
+                    <div class="professional-card">
+                        <div class="professional-avatar"></div>
+                        <h3 data-i18n="counselling.psychologist">Psychologist</h3>
+                        <p data-i18n="counselling.psychologist.desc">Licensed psychologists for professional mental health support</p>
+                        <button class="btn btn-submit" onclick="bookAppointment('psychologist')" data-i18n="counselling.book">Book Session</button>
+                    </div>
+                    <div class="professional-card">
+                        <div class="professional-avatar"></div>
+                        <h3 data-i18n="counselling.college">College Counselling Cell</h3>
+                        <p data-i18n="counselling.college.desc">On-campus counselling services and support</p>
+                        <button class="btn btn-submit" onclick="bookAppointment('college')" data-i18n="counselling.book">Book Session</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Appointment Booking -->
+            <section class="counselling-section">
+                <h2 data-i18n="counselling.booking.title">Book an Appointment</h2>
+                <form id="appointmentForm" class="appointment-form" onsubmit="handleAppointment(event)">
+                    <div class="form-group">
+                        <label for="appointmentType" data-i18n="counselling.booking.type">Service Type</label>
+                        <select id="appointmentType" required>
+                            <option value="">Select a service</option>
+                            <option value="counsellor" data-i18n="counselling.online">Online Counsellor</option>
+                            <option value="mentor" data-i18n="counselling.mentor">Mentor</option>
+                            <option value="psychologist" data-i18n="counselling.psychologist">Psychologist</option>
+                            <option value="college" data-i18n="counselling.college">College Counselling Cell</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentDate" data-i18n="counselling.booking.date">Select Date</label>
+                        <input type="date" id="appointmentDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentTime" data-i18n="counselling.booking.time">Select Time</label>
+                        <select id="appointmentTime" required>
+                            <option value="">Select a time slot</option>
+                            <option value="09:00">9:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="15:00">3:00 PM</option>
+                            <option value="16:00">4:00 PM</option>
+                            <option value="17:00">5:00 PM</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentNotes" data-i18n="counselling.booking.notes">Additional Notes (Optional)</label>
+                        <textarea id="appointmentNotes" rows="4" placeholder="Any specific concerns or topics you'd like to discuss..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-submit" data-i18n="counselling.booking.submit">Confirm Booking</button>
+                </form>
+            </section>
+
+            <!-- My Appointments -->
+            <section class="counselling-section">
+                <h2 data-i18n="counselling.my.title">My Appointments</h2>
+                <div id="appointmentsList" class="appointments-list">
+                    <p class="empty-state" data-i18n="counselling.my.empty">No appointments scheduled. Book your first session above!</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Appointment Confirmation Modal -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeConfirmationModal()">&times;</span>
+            <h2 data-i18n="counselling.confirm.title">Appointment Confirmed</h2>
+            <div id="confirmationDetails" class="confirmation-details"></div>
+            <button class="btn btn-submit" onclick="closeConfirmationModal()" data-i18n="counselling.confirm.close">Close</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4 data-i18n="footer.about">About</h4>
+                <p data-i18n="footer.about.desc">UPLIFT is dedicated to supporting student mental health and wellness through accessible counselling and support services.</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.contact">Contact</h4>
+                <p>Email: support@uplift.edu</p>
+                <p>Phone: +91-XXX-XXX-XXXX</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.helpline">National Helpline Numbers</h4>
+                <p>Mental Health Helpline: 1800-599-0019</p>
+                <p>Suicide Prevention: 9152987821</p>
+                <p>iCall: 022-25521111</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.privacy">Privacy Policy</h4>
+                <p data-i18n="footer.privacy.desc">Your privacy and data security are our top priorities.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 UPLIFT. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/counselling.js"></script>
+</body>
+</html>
+

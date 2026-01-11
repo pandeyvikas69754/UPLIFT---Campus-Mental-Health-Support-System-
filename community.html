@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community - UPLIFT</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/community.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon"></div>
+                <div class="logo-text">
+                    <span class="logo-name">UPLIFT</span>
+                    <span class="logo-subtitle">CAMPUS INSTITUTE OF UTU</span>
+                </div>
+            </div>
+            <div class="menu-toggle" id="menuToggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                <li><a href="chatbot.html" data-i18n="nav.chatbot">Chatbot</a></li>
+                <li><a href="mood-tracker.html" data-i18n="nav.mood">Mood Tracker</a></li>
+                <li><a href="community.html" data-i18n="nav.community">Community</a></li>
+                <li><a href="counselling.html" data-i18n="nav.counselling">Counselling</a></li>
+                <li><a href="resources.html" data-i18n="nav.resources">Resources</a></li>
+                <li><a href="achievements.html" data-i18n="nav.achievements">Achievements</a></li>
+                <li><a href="profile.html" data-i18n="nav.profile">Profile</a></li>
+            </ul>
+            <div class="nav-right">
+                <select id="languageSelect" class="language-select">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                    <option value="ta">தமிழ்</option>
+                    <option value="te">తెలుగు</option>
+                </select>
+                <button class="btn-login" id="loginBtn" onclick="window.location.href='login.html'">Login</button>
+                <button class="btn-logout" id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="community-container">
+        <div class="page-header">
+            <h1 data-i18n="community.title">Community & Social Support</h1>
+            <p data-i18n="community.subtitle">Connect with peers, share experiences, and build a supportive network</p>
+        </div>
+
+        <div class="community-sections">
+            <!-- Live Chat Rooms -->
+            <section class="community-section">
+                <h2 data-i18n="community.chat.title">Live Chat Rooms</h2>
+                <div class="chat-rooms">
+                    <div class="chat-room-card" onclick="joinChatRoom('general')">
+                        <h3 data-i18n="community.chat.general">General Discussion</h3>
+                        <p data-i18n="community.chat.general.desc">Open discussion about college life and experiences
+                        </p>
+                        <span class="room-status">45 online</span>
+                    </div>
+                    <div class="chat-room-card" onclick="joinChatRoom('support')">
+                        <h3 data-i18n="community.chat.support">Peer Support</h3>
+                        <p data-i18n="community.chat.support.desc">Share and receive support from fellow students</p>
+                        <span class="room-status">32 online</span>
+                    </div>
+                    <div class="chat-room-card" onclick="joinChatRoom('academics')">
+                        <h3 data-i18n="community.chat.academics">Academic Help</h3>
+                        <p data-i18n="community.chat.academics.desc">Discuss study tips and academic challenges</p>
+                        <span class="room-status">28 online</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Video Conferencing -->
+            <section class="community-section">
+                <h2 data-i18n="community.video.title">Video Conferencing</h2>
+                <div class="video-rooms">
+                    <div class="video-room-card">
+                        <div class="video-placeholder"></div>
+                        <h3 data-i18n="community.video.group">Group Support Session</h3>
+                        <p data-i18n="community.video.group.desc">Join weekly group video sessions for peer support</p>
+                        <button class="btn btn-submit" onclick="joinVideoSession()"
+                            data-i18n="community.video.join">Join Session</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Connect with Friends -->
+            <section class="community-section">
+                <h2 data-i18n="community.friends.title">Connect with Friends</h2>
+                <div class="friends-section">
+                    <div class="friend-search">
+                        <input type="text" id="friendSearch" placeholder="Search for friends..."
+                            data-i18n-placeholder="community.friends.search">
+                        <button class="btn btn-submit" onclick="searchFriends()"
+                            data-i18n="community.friends.search.btn">Search</button>
+                    </div>
+                    <div class="friends-list" id="friendsList">
+                        <p class="empty-state" data-i18n="community.friends.empty">No friends found. Start connecting
+                            with peers!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Weekly Check-In -->
+            <section class="community-section">
+                <h2 data-i18n="community.checkin.title">Weekly Mental Health Check-In</h2>
+                <div class="checkin-container">
+                    <p class="checkin-intro" data-i18n="community.checkin.intro">Answer these questions to track your
+                        mental wellness this week:</p>
+                    <form id="weeklyCheckIn" class="checkin-form">
+                        <div class="checkin-question">
+                            <label data-i18n="community.checkin.q1">How would you rate your overall mood this
+                                week?</label>
+                            <select id="checkinQ1" class="checkin-select">
+                                <option value="1">Very Poor</option>
+                                <option value="2">Poor</option>
+                                <option value="3">Fair</option>
+                                <option value="4">Good</option>
+                                <option value="5">Excellent</option>
+                            </select>
+                        </div>
+                        <div class="checkin-question">
+                            <label data-i18n="community.checkin.q2">How well did you manage stress this week?</label>
+                            <select id="checkinQ2" class="checkin-select">
+                                <option value="1">Not Well</option>
+                                <option value="2">Somewhat</option>
+                                <option value="3">Moderately</option>
+                                <option value="4">Well</option>
+                                <option value="5">Very Well</option>
+                            </select>
+                        </div>
+                        <div class="checkin-question">
+                            <label data-i18n="community.checkin.q3">How connected did you feel to others?</label>
+                            <select id="checkinQ3" class="checkin-select">
+                                <option value="1">Not Connected</option>
+                                <option value="2">Slightly</option>
+                                <option value="3">Moderately</option>
+                                <option value="4">Well Connected</option>
+                                <option value="5">Very Connected</option>
+                            </select>
+                        </div>
+                        <div class="checkin-question">
+                            <label data-i18n="community.checkin.q4">How satisfied are you with your academic
+                                progress?</label>
+                            <select id="checkinQ4" class="checkin-select">
+                                <option value="1">Very Dissatisfied</option>
+                                <option value="2">Dissatisfied</option>
+                                <option value="3">Neutral</option>
+                                <option value="4">Satisfied</option>
+                                <option value="5">Very Satisfied</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-submit" data-i18n="community.checkin.submit">Submit
+                            Check-In</button>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4 data-i18n="footer.about">About</h4>
+                <p data-i18n="footer.about.desc">UPLIFT is dedicated to supporting student mental health and wellness
+                    through accessible counselling and support services.</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.contact">Contact</h4>
+                <p>Email: support@uplift.edu</p>
+                <p>Phone: +91-XXX-XXX-XXXX</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.helpline">National Helpline Numbers</h4>
+                <p>Mental Health Helpline: 1800-599-0019</p>
+                <p>Suicide Prevention: 9152987821</p>
+                <p>iCall: 022-25521111</p>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.privacy">Privacy Policy</h4>
+                <p data-i18n="footer.privacy.desc">Your privacy and data security are our top priorities.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 UPLIFT. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/community.js"></script>
+</body>
+
+</html>
